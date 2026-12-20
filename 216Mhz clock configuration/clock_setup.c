@@ -15,7 +15,7 @@ void clock_216()
 	FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | FLASH_ACR_LATENCY_7WS; //set flash latency to 7 wait states
 
 	RCC->APB1ENR |= RCC_APB1ENR_PWREN; //enable clock to power module
-	RCC->CR |= RCC_CR_HSEBYP;
+	RCC->CR |= RCC_CR_HSEBYP; //enable bypass because the nucleo F7 board uses STLINK 8Mhz for Ext clock
 	RCC->CR |= RCC_CR_HSEON; //turn on HSE
 
 	while(!(RCC->CR & RCC_CR_HSERDY));	//wait for HSE to be ready
